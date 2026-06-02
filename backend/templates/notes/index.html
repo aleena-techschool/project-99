@@ -1,0 +1,133 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notes App</title>
+
+<link rel="stylesheet" href="{% static 'notes/style.css' %}">
+
+
+</head>
+
+<body>
+
+
+<div class="top-bar">
+
+    <h1>All Notes</h1>
+
+    <button class="add-btn" onclick="openPopup()">
+        + Add Note
+    </button>
+
+</div>
+
+<div class="notes-container" id="notesContainer">
+
+    {% for note in notes %}
+
+    <div class="note-card color-1">
+
+        <div class="corner"></div>
+
+        <div class="note-top">
+
+            <div class="date">
+                📅 {{ note.created_at|date:"d F Y" }}
+            </div>
+
+            <div class="pin">
+                📌
+            </div>
+
+        </div>
+
+        <div class="note-title">
+            {{ note.title }}
+        </div>
+
+        <div class="note-text">
+            {{ note.content }}
+        </div>
+
+        <a href="{% url 'delete_note' note.id %}">
+
+            <button class="delete-btn">
+                🗑️
+            </button>
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- Popup -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-box">
+
+        <h2>Add Note</h2>
+
+        <form method="POST" action="{% url 'add_note' %}">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                placeholder="Enter note title"
+                name="title"
+                id="noteTitle"
+            >
+
+            <textarea
+                placeholder="Write your note..."
+                name="content"
+                id="noteText"
+            ></textarea>
+
+            <div class="popup-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closePopup()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="add-btn"
+                >
+                    Save
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Script -->
+
+<script src="{% static 'notes/script.js' %}"></script>
+
+
+</body>
+
+</html>
